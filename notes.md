@@ -15,4 +15,16 @@
 ‐ Plan Mode で先に計画させる
 - ルールを全部大文字・強調で書かない → 今のモデルは指示に忠実なので効きすぎる。普通の文で理由を添える
 - 「もっとよく考えて」と書かない
+- be ambitiousは有用　基本は要件を満たす最小限のものを作る　be anbitious後に「何まで欲しいか」を具体的に並べることでどこまで作れば完成かを正確に分かって貰えるので、作り漏れ、後から機能の追加、余計なものを作るなどを防止できる
+- claude codeが考える指示(Deterministic instructions)とユーザー側が決める指示を使い分ける(Non-deterministic instructions)
+- Deterministic instructions：CLAUDE.mdなどモデル(Claude)が読み取ってどう扱うかを判断する指示
+- Non-deterministic instructions：ハーネス(Claude Code)が必ず守ったり、実行しなければならない指示　フック、拒否ルール、管理設定など
+- トークン消費はDeterministic instructionsがeffortレベルやclaudeのペース判断　Non-deterministic instructionは-p と併用する--max-turnsや--max-budget-usdでこちらが指定
+- 基本は非決定で行う　deterministic instructionは基本、モデルの判断関係なしで特定の結果が起きるように制御したり、絶対に禁止する事項を伝えるときに使う
+- プロンプトは具体的に書く
+- 理由：Claudeがまだ持っていない情報を追加するから　Claudeはコードから読み取れないこと、リポジトリから見つけられないことを勝手にユーザーの思惑通りに判別できない　　妥当な案が複数あるときも同じくこちらが決め必要がある
+- 与え方
+- ファイル：@ パス　でファイルの場所を教えるとその内容をメッセージに含められる
+- スクショ添付
+- コマンドの出力を |　で渡す
 - 
