@@ -44,4 +44,21 @@
 - ルートの`CLAUDE.md`から、コードを読めば分かる約22行を削除
 - バックエンドとフロントエンドのセクションを、各サブフォルダの`CLAUDE.md`に移動
 - ＊autoモードを標準にする提案を受けたが、拒否した
-- 
+- テスト方法修正
+- パスの追加 ""で囲んだ部分
+```
+"./.venv/bin/"python -m pytest tests/ -v                   # CI で実行されるもの
+"./.venv/bin/"python -m pytest tests/test_login.py::test_login -v   # 単一テスト 
+```
+- practice_tests/ の用途の説明
+- `practice_tests/ は以前の練習用コピーで、CI では収集されない`と/init段階で予測されて書かれている
+- `practice_tests/はテストを書いて試す仮の場所　CIや実際のテストでは使用しない`に変更
+
+```
+- リポジトリにあるけど、見つけるのに時間がかかる情報も書きこむ
+- Claude Codeが二回同じミスをした時、その行動をしないように指定する
+```
+- ↑の２つは使用する中で追加する
+
+## 参考資料
+- [Claude Code のベストプラクティス - Claude Code Docs](https://code.claude.com/docs/ja/best-practices)(2026-11-30 参照)
